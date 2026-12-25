@@ -24,3 +24,13 @@ st.bar_chart(logins.password.value_counts().head(10))
 
 st.subheader("Recent commands")
 st.dataframe(commands[["timestamp", "src_ip", "input"]].tail(20))
+
+WEB = Path.home() / "web.log"
+st.subheader("Web login attempts")
+if WEB.exists():
+    web = pd.DataFrame(json.loads(line) for line in WEB.read_text().splitlines() if line)
+    tries = web[web.method == "POST"]
+    st.metric("Web logins tried", len(tries))
+    st.dataframe(tries[["timestamp", "src_ip", "username", "password"]].tail(20))
+else:
+    st.write("No web visits yet.")
