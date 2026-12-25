@@ -1,0 +1,5 @@
+root:x:!root
+root:x:!123456
+root:x:Backup@2024
+root:x:admin123
+backup:x:backup123
