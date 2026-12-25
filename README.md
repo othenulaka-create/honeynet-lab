@@ -36,5 +36,5 @@ Needs Docker and Docker Compose.
 ## Safety
 For learning. Ports are bound to localhost only. All credentials are fake.
 
-## What I learned
-- TODO: write this in your own words
+## I learned how a honeypot records attacker behaviour, how to turn logs into a dashboard and alerts, and how to package services with Docker. I also debugged a failed build and a crashing container, and learned to keep keys and personal details out of Git. I learned
+- 
