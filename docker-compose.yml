@@ -1,0 +1,32 @@
+x-common: &common
+  build: {context: ., network: host}
+  image: honeynet-lab
+  restart: unless-stopped
+
+services:
+  ssh:
+    <<: *common
+    command: cowrie start
+    environment: {COWRIE_STDOUT: "yes"}
+    ports: ["127.0.0.1:2222:2222"]
+    volumes: [sshlogs:/hp/var/log/cowrie]
+  web:
+    <<: *common
+    command: python /app/webtrap.py
+    environment: {BIND: 0.0.0.0}
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: [data:/data]
+  dashboard:
+    <<: *common
+    command: streamlit run /app/dashboard.py --server.address 0.0.0.0 --server.headless true
+    ports: ["127.0.0.1:8501:8501"]
+    volumes: [data:/data, "sshlogs:/data/my-honeypot/var/log/cowrie:ro"]
+  alerts:
+    <<: *common
+    command: python -u /app/alerts.py
+    working_dir: /data
+    volumes: [data:/data, "sshlogs:/data/my-honeypot/var/log/cowrie:ro"]
+
+volumes:
+  sshlogs:
+  data:

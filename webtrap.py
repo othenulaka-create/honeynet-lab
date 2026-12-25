@@ -27,4 +27,4 @@ def login():
         f.write(json.dumps(event) + "\n")
     return PAGE.format(msg="Invalid credentials" if request.method == "POST" else "")
 
-app.run(host="127.0.0.1", port=8080)
+app.run(host=__import__("os").getenv("BIND", "127.0.0.1"), port=8080)
